@@ -8,19 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Newsletter form submission
-  const form = document.querySelector('.newsletter-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const email = form.querySelector('input[type="email"]').value;
-      if (email) {
-        alert('Thank you for subscribing, ' + email + '!');
-        form.reset();
-      }
-    });
-  }
-
   // Contact modal logic
   const contactLinks = document.querySelectorAll('.contact-link');
   const modal = document.getElementById('contact-modal');
