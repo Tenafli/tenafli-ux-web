@@ -217,14 +217,15 @@ main {
   background: rgba(30, 34, 48, 0.95);
   border-radius: 1.5rem;
   box-shadow: 0 2px 16px 0 rgba(110, 142, 251, 0.08);
-  padding: 2rem 2.5rem;
+  padding: 1.5rem 1.5rem;
   min-width: 260px;
   max-width: 340px;
   flex: 1 1 260px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: transform 0.2s, box-shadow 0.2s;
+  justify-content: flex-start;
+  min-height: 370px;
   position: relative;
 }
 .product-card:hover {
@@ -240,21 +241,25 @@ main {
 .product-card p {
   font-size: 1rem;
   color: #b0b8d1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.7rem;
+  flex: 1 0 auto;
 }
 .product-link {
   color: #6e8efb;
   text-decoration: underline;
   font-weight: 600;
   transition: color 0.2s;
+  margin-top: 0;
+  align-self: flex-start;
 }
 .product-link:hover {
   color: #a777e3;
 }
 .product-image {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
   border-radius: 1rem;
   margin-bottom: 1rem;
   box-shadow: 0 4px 24px 0 rgba(30, 34, 48, 0.18);
