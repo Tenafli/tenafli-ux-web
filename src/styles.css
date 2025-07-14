@@ -236,6 +236,8 @@ main {
   font-family: 'Playfair Display', serif;
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
+  width: 100%;
+  text-align: center;
   color: #a777e3;
 }
 .product-card p {
