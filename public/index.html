@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div id="background-gradient"></div>
+<body class="light-theme">
   <header class="header">
     <div class="logo">Tenafli</div>
     <nav class="nav">
@@ -28,20 +27,38 @@
   </header>
   <main>
     <section class="hero">
-      <h1>We are the makers of <span class="gradient-text">Henrie.</span></h1>
+      <h1 class="main-hero-title">We are the makers of <span class="gradient-text">Henrie.</span></h1>
+    </section>
+    <section class="photo-carousel-section">
+      <div class="photo-carousel" id="photo-carousel">
+        <button class="carousel-btn prev" aria-label="Previous image">&#8592;</button>
+        <div class="photo-carousel-track">
+          <img src="../src/assets/images/1.png" alt="Image 1" class="carousel-photo" />
+          <img src="../src/assets/images/2.png" alt="Image 2" class="carousel-photo" />
+          <img src="../src/assets/images/3.png" alt="Image 3" class="carousel-photo" />
+          <img src="../src/assets/images/4.png" alt="Image 4" class="carousel-photo" />
+          <img src="../src/assets/images/5.png" alt="Image 5" class="carousel-photo" />
+          <img src="../src/assets/images/6.png" alt="Image 6" class="carousel-photo" />
+          <img src="../src/assets/images/7.png" alt="Image 7" class="carousel-photo" />
+          <img src="../src/assets/images/8.png" alt="Image 8" class="carousel-photo" />
+          <img src="../src/assets/images/Games.png" alt="Games" class="carousel-photo" />
+          <img src="../src/assets/images/HenrieStudio.png" alt="Henrie Studio preview" class="carousel-photo" />
+        </div>
+        <button class="carousel-btn next" aria-label="Next image">&#8594;</button>
+      </div>
     </section>
     <section id="products" class="products">
       <h2>Our AI Products</h2>
       <div class="product-cards">
         <div class="product-card">
           <h3>Henrie.ai</h3>
-          <img src="../src/assets/images/Henrieai.png" alt="Henrie.ai preview" class="product-image" />
+          <img src="../src/assets/images/1.png" alt="Henrie.ai preview" class="product-image" />
           <p>AI financial advisor and companion.</p>
           <a href="https://www.henrie.ai/" target="_blank" rel="noopener" class="product-link">Learn More</a>
         </div>
         <div class="product-card">
           <h3>Henrie Studio</h3>
-          <img src="../src/assets/images/HenrieStudio.png" alt="Henrie Studio preview" class="product-image" />
+          <img src="../src/assets/images/Games.png" alt="Henrie Studio preview" class="product-image" />
           <p>Studio suite blending art and AI for next-gen creators.</p>
           <a href="https://www.youtube.com/@henriestudio" target="_blank" rel="noopener" class="product-link">Learn More</a>
         </div>

@@ -166,7 +166,7 @@ main {
 }
 .hero {
   text-align: center;
-  padding: 8rem 2vw 4rem 2vw;
+  padding: 4rem 2vw 2.5rem 2vw;
 }
 .hero h1 {
   font-family: 'Playfair Display', serif;
@@ -396,6 +396,467 @@ main {
   margin-top: 1.5rem;
   width: 100%;
 }
+body.light-theme {
+  background: #f7f8fa;
+  color: #232a3b;
+}
+
+.light-theme #background-gradient {
+  display: none;
+}
+
+.light-theme .header {
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 4px 20px 0 rgba(110, 142, 251, 0.08);
+  border-bottom: 1px solid #e6e8f0;
+}
+.light-theme .logo, .light-theme .footer-logo {
+  color: #232a3b;
+  text-shadow: none;
+}
+.light-theme .nav a, .light-theme .footer-nav a {
+  color: #6e8efb;
+}
+.light-theme .nav a:hover, .light-theme .footer-nav a:hover {
+  color: #a777e3;
+}
+.light-theme .dropdown-menu {
+  background: #fff;
+  box-shadow: 0 8px 32px 0 rgba(110, 142, 251, 0.10);
+}
+.light-theme .dropdown-menu a {
+  color: #232a3b;
+}
+.light-theme .dropdown-menu a:hover {
+  background: #f0f4ff;
+  color: #6e8efb;
+}
+.light-theme .hero {
+  background: linear-gradient(120deg, #f7f8fa 60%, #e6e8f0 100%);
+  border-radius: 0 0 2rem 2rem;
+  box-shadow: 0 2px 16px 0 rgba(110, 142, 251, 0.05);
+}
+.light-theme .hero h1 {
+  color: #232a3b;
+}
+.light-theme .gradient-text {
+  background: linear-gradient(90deg, #6e8efb 0%, #a777e3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.light-theme .cta {
+  background: linear-gradient(90deg, #6e8efb 0%, #a777e3 100%);
+  color: #fff;
+  box-shadow: 0 4px 24px 0 rgba(110, 142, 251, 0.10);
+}
+.light-theme .products {
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 0 2px 16px 0 rgba(110, 142, 251, 0.05);
+}
+.light-theme .products h2 {
+  color: #232a3b;
+}
+.light-theme .product-card {
+  background: #f7f8fa;
+  box-shadow: 0 2px 16px 0 rgba(110, 142, 251, 0.05);
+}
+.light-theme .product-card h3 {
+  color: #6e8efb;
+}
+.light-theme .product-card p {
+  color: #232a3b;
+}
+.light-theme .footer {
+  background: rgba(255,255,255,0.95);
+  color: #232a3b;
+  border-top: 1px solid #e6e8f0;
+  box-shadow: 0 -4px 20px 0 rgba(110, 142, 251, 0.08);
+  padding: 1.5rem 10vw 1.5rem 4vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.light-theme .footer-col {
+  flex: 1 1 180px;
+  min-width: 180px;
+  text-align: left;
+  margin: 0 1rem;
+}
+.light-theme .footer span, .light-theme .footer a, .light-theme .footer p {
+  color: #232a3b;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.light-theme .footer a {
+  color: #6e8efb;
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+  font-weight: 600;
+}
+.light-theme .footer a:hover {
+  color: #a777e3;
+  text-shadow: 0 2px 8px rgba(167, 119, 227, 0.10);
+}
+.light-theme .footer-logo {
+  color: #6e8efb;
+  font-size: 1.4rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.light-theme .footer-social-left span {
+  color: #a777e3;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.light-theme .footer-col.footer-social-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.light-theme .footer-col.footer-nav-center {
+  border-left: 1px solid #e6e8f0;
+  border-right: 1px solid #e6e8f0;
+  padding: 0 2rem;
+}
+.light-theme .footer-col.footer-nav-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.light-theme .footer-nav a {
+  color: #6e8efb;
+}
+.light-theme .footer-nav a:hover {
+  color: #a777e3;
+}
+.light-theme .footer a.social-link {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Carousel styles */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem auto 2.5rem auto;
+  max-width: 480px;
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  overflow: hidden;
+  width: 320px;
+  height: 200px;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 16px 0 rgba(110, 142, 251, 0.10);
+  background: #fff;
+  position: relative;
+}
+.carousel-image {
+  min-width: 100%;
+  height: 200px;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+.carousel-image.active {
+  opacity: 1;
+  position: relative;
+  z-index: 2;
+  transform: scale(1.04);
+}
+.carousel-btn {
+  background: #fff;
+  border: 1px solid #e6e8f0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.5rem;
+  color: #6e8efb;
+  cursor: pointer;
+  margin: 0 1rem;
+  box-shadow: 0 2px 8px 0 rgba(110, 142, 251, 0.08);
+  transition: background 0.2s, color 0.2s;
+  outline: none;
+  z-index: 10;
+}
+.carousel-btn:hover {
+  background: #e6e8f0;
+  color: #a777e3;
+}
+
+.main-carousel-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #f7f8fa 60%, #e6e8f0 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  box-shadow: 0 2px 24px 0 rgba(110, 142, 251, 0.07);
+}
+.main-carousel {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.main-carousel .carousel-track {
+  width: 700px;
+  height: 380px;
+  border-radius: 2rem;
+  box-shadow: 0 4px 32px 0 rgba(110, 142, 251, 0.13);
+  background: #fff;
+}
+.main-carousel .carousel-image {
+  height: 380px;
+}
+
+.main-hero-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0;
+  margin-top: 0;
+  color: #232a3b;
+}
+
+.main-card-slider {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.card-slider-track {
+  width: 700px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.slider-card {
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 0 4px 32px 0 rgba(110, 142, 251, 0.13);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  max-width: 100%;
+  height: 400px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: scale(0.96) translateX(40px);
+  transition: opacity 0.5s, transform 0.5s;
+  z-index: 1;
+  padding: 2.5rem 2rem 2rem 2rem;
+  text-align: center;
+}
+.slider-card.active {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1) translateX(0);
+}
+.slider-card-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 1.2rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 12px 0 rgba(110, 142, 251, 0.10);
+  background: #f7f8fa;
+}
+.slider-card-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #6e8efb;
+  margin: 0 0 0.5rem 0;
+}
+.slider-card-content p {
+  color: #232a3b;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+.slider-cta {
+  display: inline-block;
+  background: linear-gradient(90deg, #6e8efb 0%, #a777e3 100%);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 12px 0 rgba(110, 142, 251, 0.10);
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.slider-cta:hover {
+  background: linear-gradient(90deg, #a777e3 0%, #6e8efb 100%);
+  transform: scale(1.05);
+}
+.main-card-slider .carousel-btn {
+  position: relative;
+  z-index: 10;
+  margin: 0 1.5rem;
+}
+
+.main-card-slider-heading {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #232a3b;
+  margin-bottom: 0.5rem;
+}
+.main-card-slider-desc {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #6e8efb;
+  margin-bottom: 2.2rem;
+  font-weight: 500;
+}
+.slider-card-content { display: none; }
+
+.photo-carousel-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;
+  padding: 2.5rem 0 2.5rem 0;
+}
+.photo-carousel {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.photo-carousel-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0;
+  position: relative;
+  overflow: visible;
+  height: 340px;
+}
+.carousel-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0.3;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s cubic-bezier(0.4,0,0.2,1), z-index 0s;
+  width: 340px;
+  height: 340px;
+  object-fit: contain;
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 12px 0 rgba(110, 142, 251, 0.10);
+  background: #f7f8fa;
+  pointer-events: none;
+}
+.carousel-photo.center {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+  z-index: 5;
+  width: 420px;
+  height: 420px;
+  pointer-events: auto;
+}
+.carousel-photo.left {
+  transform: translate(-120%, -50%) scale(1);
+  opacity: 0.7;
+  z-index: 4;
+  width: 300px;
+  height: 300px;
+}
+.carousel-photo.right {
+  transform: translate(20%, -50%) scale(1);
+  opacity: 0.7;
+  z-index: 4;
+  width: 300px;
+  height: 300px;
+}
+.carousel-photo.far-left {
+  transform: translate(-220%, -50%) scale(0.85);
+  opacity: 0.5;
+  z-index: 3;
+  width: 220px;
+  height: 220px;
+}
+.carousel-photo.far-right {
+  transform: translate(120%, -50%) scale(0.85);
+  opacity: 0.5;
+  z-index: 3;
+  width: 220px;
+  height: 220px;
+}
+.carousel-photo.far2-left {
+  transform: translate(-320%, -50%) scale(0.7);
+  opacity: 0.3;
+  z-index: 2;
+  width: 160px;
+  height: 160px;
+}
+.carousel-photo.far2-right {
+  transform: translate(220%, -50%) scale(0.7);
+  opacity: 0.3;
+  z-index: 2;
+  width: 160px;
+  height: 160px;
+}
+.carousel-photo[alt*="VisionAirOne"] {
+  width: 340px !important;
+  height: 340px !important;
+}
+.photo-carousel .carousel-btn {
+  background: #fff;
+  border: 1px solid #e6e8f0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.5rem;
+  color: #6e8efb;
+  cursor: pointer;
+  margin: 0 1rem;
+  box-shadow: 0 2px 8px 0 rgba(110, 142, 251, 0.08);
+  transition: background 0.2s, color 0.2s;
+  outline: none;
+  z-index: 10;
+}
+.photo-carousel .carousel-btn:hover {
+  background: #e6e8f0;
+  color: #a777e3;
+}
+
 @media (max-width: 1024px) {
   .header {
     padding: 1rem 8vw 1rem 4vw;
@@ -567,3 +1028,147 @@ main {
     height: 120px;
   }
 }
+
+@media (max-width: 600px) {
+  .carousel-track {
+    width: 220px;
+    height: 120px;
+  }
+  .carousel-image {
+    height: 120px;
+  }
+  .main-carousel-section {
+    padding: 1.5rem 0 1.5rem 0;
+  }
+  .main-carousel .carousel-track {
+    width: 98vw;
+    height: 140px;
+  }
+  .main-carousel .carousel-image {
+    height: 140px;
+  }
+  .main-hero-title {
+    font-size: 1.6rem;
+  }
+  .hero {
+    padding: 2rem 2vw 1.2rem 2vw;
+  }
+  .card-slider-track {
+    width: 98vw;
+    height: 160px;
+  }
+  .slider-card {
+    height: 160px;
+    padding: 0.7rem 0.2rem 0.7rem 0.2rem;
+  }
+  .slider-card-image {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0.5rem;
+  }
+  .slider-card-content h2 {
+    font-size: 1rem;
+  }
+  .slider-card-content p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  .slider-cta {
+    font-size: 0.9rem;
+    padding: 0.4rem 1.1rem;
+  }
+  .photo-carousel-section {
+    padding: 1.2rem 0 1.2rem 0;
+  }
+  .photo-carousel-track {
+    height: 80px;
+  }
+  .carousel-photo {
+    width: 40px;
+    height: 40px;
+
+  }
+  .carousel-photo.center {
+    width: 60px;
+    height: 60px;
+  }
+  .carousel-photo.left, .carousel-photo.right {
+    width: 30px;
+    height: 30px;
+  }
+  .carousel-photo.far-left, .carousel-photo.far-right {
+    width: 20px;
+    height: 20px;
+  }
+  .carousel-photo.far2-left, .carousel-photo.far2-right {
+    width: 15px;
+    height: 15px;
+  }
+  .carousel-photo[alt*="VisionAirOne"] {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .light-theme .footer {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 4vw 1rem 4vw;
+    align-items: stretch;
+  }
+  .light-theme .footer-col.footer-nav-center {
+    border: none;
+    padding: 0;
+  }
+  .light-theme .footer-col {
+    text-align: center;
+    align-items: center;
+  }
+  .card-slider-track {
+    width: 95vw;
+    height: 240px;
+  }
+  .slider-card {
+    height: 240px;
+    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+  }
+  .slider-card-image {
+    width: 100px;
+    height: 100px;
+  }
+  .slider-card-content h2 {
+    font-size: 1.2rem;
+  }
+  .photo-carousel {
+    max-width: 98vw;
+  }
+  .photo-carousel-track {
+    height: 180px;
+  }
+  .carousel-photo {
+    width: 120px;
+    height: 120px;
+  }
+  .carousel-photo.center {
+    width: 180px;
+    height: 180px;
+  }
+  .carousel-photo.left, .carousel-photo.right {
+    width: 100px;
+    height: 100px;
+  }
+  .carousel-photo.far-left, .carousel-photo.far-right {
+    width: 70px;
+    height: 70px;
+  }
+  .carousel-photo.far2-left, .carousel-photo.far2-right {
+    width: 50px;
+    height: 50px;
+  }
+  .carousel-photo[alt*="VisionAirOne"] {
+    width: 120px !important;
+    height: 120px !important;
+  }
+}
+
