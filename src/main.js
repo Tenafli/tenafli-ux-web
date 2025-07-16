@@ -149,18 +149,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // Photo carousel logic for #photo-carousel
   const photoCarousel = document.getElementById('photo-carousel');
   if (photoCarousel) {
-    const images = Array.from(photoCarousel.querySelectorAll('.carousel-photo'));
+    const cards = Array.from(photoCarousel.querySelectorAll('.carousel-card'));
     const prevBtn = photoCarousel.querySelector('.carousel-btn.prev');
     const nextBtn = photoCarousel.querySelector('.carousel-btn.next');
-    let centerIdx = 3; // Start with the 4th image centered
+    let centerIdx = 3; // Start with the 4th card centered
     let intervalId;
 
     function updateCarousel() {
-      images.forEach((img, i) => {
-        img.classList.remove('far2-left', 'far-left', 'left', 'center', 'right', 'far-right', 'far2-right');
-        img.style.visibility = 'hidden';
+      cards.forEach((card, i) => {
+        card.classList.remove('far2-left', 'far-left', 'left', 'center', 'right', 'far-right', 'far2-right');
+        card.style.visibility = 'hidden';
       });
-      const n = images.length;
+      const n = cards.length;
       const idx = [
         (centerIdx - 3 + n) % n, // far2-left
         (centerIdx - 2 + n) % n, // far-left
@@ -170,23 +170,23 @@ document.addEventListener('DOMContentLoaded', function () {
         (centerIdx + 2) % n,    // far-right
         (centerIdx + 3) % n     // far2-right
       ];
-      images[idx[0]].classList.add('far2-left');
-      images[idx[1]].classList.add('far-left');
-      images[idx[2]].classList.add('left');
-      images[idx[3]].classList.add('center');
-      images[idx[4]].classList.add('right');
-      images[idx[5]].classList.add('far-right');
-      images[idx[6]].classList.add('far2-right');
+      cards[idx[0]].classList.add('far2-left');
+      cards[idx[1]].classList.add('far-left');
+      cards[idx[2]].classList.add('left');
+      cards[idx[3]].classList.add('center');
+      cards[idx[4]].classList.add('right');
+      cards[idx[5]].classList.add('far-right');
+      cards[idx[6]].classList.add('far2-right');
       // Only show these 7
-      idx.forEach(i => images[i].style.visibility = 'visible');
+      idx.forEach(i => cards[i].style.visibility = 'visible');
     }
 
     function next() {
-      centerIdx = (centerIdx + 1) % images.length;
+      centerIdx = (centerIdx + 1) % cards.length;
       updateCarousel();
     }
     function prev() {
-      centerIdx = (centerIdx - 1 + images.length) % images.length;
+      centerIdx = (centerIdx - 1 + cards.length) % cards.length;
       updateCarousel();
     }
 
