@@ -10,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div id="background-gradient"></div>
+<body class="light-theme">
   <header class="header">
     <div class="logo">Tenafli</div>
     <nav class="nav">
@@ -29,20 +28,56 @@
   </header>
   <main>
     <section class="hero">
-      <h1>We are the makers of <span class="gradient-text">Henrie.</span></h1>
+      <h1 class="main-hero-title">Building AI Products That Extend Human Potential</h1>
+    </section>
+    <section class="photo-carousel-section">
+      <div class="photo-carousel" id="photo-carousel">
+        <button class="carousel-btn prev" aria-label="Previous image">&#8592;</button>
+        <div class="photo-carousel-track">
+          <div class="carousel-card">
+            <img src="images/3.png" alt="Image 3" class="carousel-photo" />
+            <div class="carousel-photo-desc">In the endless Sahara, Asha dares to hope planting seeds where none should grow.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/4.png" alt="Image 4" class="carousel-photo" />
+            <div class="carousel-photo-desc">See your answered questions and the rewards you've earned.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/6.png" alt="Image 6" class="carousel-photo" />
+            <div class="carousel-photo-desc">See your financial health score and connect your bank.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/7.png" alt="Image 7" class="carousel-photo" />
+            <div class="carousel-photo-desc">Lily brings coffee to the old man she sees sleeping on the street.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/8.png" alt="Image 8" class="carousel-photo" />
+            <div class="carousel-photo-desc">Later, the old man returns with flowers to thank Lily for her kindness.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/Games.png" alt="Games" class="carousel-photo" />
+            <div class="carousel-photo-desc">Explore the three signature products by Henrie Studio.</div>
+          </div>
+          <div class="carousel-card">
+            <img src="images/Visionaireone.png" alt="Visionaireone" class="carousel-photo" />
+            <div class="carousel-photo-desc">The future of visual intelligence.</div>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Next image">&#8594;</button>
+      </div>
     </section>
     <section id="products" class="products">
-      <h2>Our AI Products</h2>
+      <h2>Our Products</h2>
       <div class="product-cards">
         <div class="product-card">
           <h3>Henrie.ai</h3>
-          <img src="images/Henrieai.png" alt="Henrie.ai preview" class="product-image" />
+          <img src="images/5.png" alt="Henrie.ai preview" class="product-image" />
           <p>AI financial advisor and companion.</p>
           <a href="https://www.henrie.ai/" target="_blank" rel="noopener" class="product-link">Learn More</a>
         </div>
         <div class="product-card">
           <h3>Henrie Studio</h3>
-          <img src="images/HenrieStudio.png" alt="Henrie Studio preview" class="product-image" />
+          <img src="images/Games.png" alt="Henrie Studio preview" class="product-image" />
           <p>Studio suite blending art and AI for next-gen creators.</p>
           <a href="https://www.youtube.com/@henriestudio" target="_blank" rel="noopener" class="product-link">Learn More</a>
         </div>
