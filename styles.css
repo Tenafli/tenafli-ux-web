@@ -332,8 +332,8 @@ main {
 }
 
 .product-social-btn:hover {
-  background: #d32f2f;
-  color: #fff;
+  background: #d32f2f !important;
+  color: #fff !important;
 }
 
 .products-photo {
@@ -357,17 +357,25 @@ main {
 /* Footer */
 .footer {
   background: #fff;
-  border-radius: 2rem 2rem 0 0;
-  box-shadow: 0 -2px 12px 0 rgba(30,34,48,0.04);
-  padding: 2.5rem 2vw 2rem 2vw;
+  border-top: 1px solid #ececec;
+  box-shadow: 0 -8px 32px 0 rgba(30,34,48,0.06);
+  padding: 2.2rem 2vw 1.2rem 2vw;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 100;
   max-width: 1400px;
-  margin: 3rem auto 0 auto;
-  color: #232a3b;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 1rem;
+  margin: 0 auto;
+  border-radius: 2.5rem 2.5rem 0 0;
+}
+
+.footer-nav-center {
+  line-height: 2.5;
+}
+
+.footer-nav-right {
+  line-height: 2.5;
 }
 
 .footer-col {
@@ -377,22 +385,28 @@ main {
 }
 
 .footer a {
-  color: #6e8efb;
+  color: #232a3b;
   text-decoration: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 1.2rem;
+  transition: background 0.2s, color 0.2s;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.05rem;
   font-weight: 500;
-  transition: color 0.2s;
 }
 
 .footer a:hover {
-  color: #232a3b;
-}
-
-.privacy-link {
+  background: #ffebee;
   color: #d32f2f;
 }
 
-.privacy-link:hover {
+.privacy-link {
   color: #232a3b;
+}
+
+.privacy-link:hover {
+  background: #ffebee;
+  color: #d32f2f;
 }
 
 .social-link {
@@ -414,6 +428,15 @@ main {
 .social-link:hover {
   background: #d32f2f;
   color: #fff;
+}
+
+.footer-social-left span {
+  color: #232a3b;
+  font-size: 1.05rem;
+  margin-bottom: 0.7rem;
+  display: block;
+  font-weight: 500;
+  font-family: 'Inter', Arial, sans-serif;
 }
 
 /* Responsive Design */
