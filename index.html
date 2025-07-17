@@ -33,13 +33,14 @@
         <div class="hero-showcase" id="heroShowcase" style="display: none;">
           <div class="showcase-left">
             <div class="product-info">
-              <h2 class="product-name" id="productName">Henrie.ai</h2>
-              <h3 class="product-header" id="productHeader">AI Financial Coach</h3>
-              <p class="product-tagline" id="productTagline">Democratizing access to financial coach</p>
+              <h2 class="product-name" id="productName"></h2>
+              <h3 class="product-header" id="productHeader"></h3>
+              <p class="product-tagline" id="productTagline"></p>
+              <div class="product-button" id="productButton"></div>
             </div>
           </div>
           <div class="showcase-right">
-            <img src="images/henrie.png" alt="Henrie.ai" class="product-image" id="productImage">
+            <img src="" alt="" class="product-image" id="productImage">
           </div>
         </div>
       </div>
@@ -66,109 +67,20 @@
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="footer-col footer-social-left">
-      <span>Follow us:</span>
-      <br />
-      <a href="https://www.linkedin.com/company/tenafli-inc/" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
-    </div>
-    <div class="footer-col footer-nav-center">
-      <a href="#products">Products</a><br />
-      <a href="#about">About</a>
-    </div>
-    <div class="footer-col footer-nav-right">
-      <a href="privacy.html" class="privacy-link">Privacy Policy</a><br />
-      <a href="#contact" class="contact-link">Contact Us</a>
+  <footer class="footer" style="padding: 1.5em 0; background: #f8f9fa; border-top: 1px solid #e5e5e5;">
+    <div style="display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; width: 100%;">
+      <div style="flex: 1; text-align: left;">
+        <span style="font-weight: 700; color: #232a3b; font-size: 1.1rem; letter-spacing: 0.08em;">HENRIE.AI</span>
+      </div>
+      <div style="flex: 1; text-align: center;">
+        <span style="font-size: 1.05rem; color: #888; font-family: 'Inter', Arial, sans-serif;">@2025 tenafli</span>
+      </div>
+      <div style="flex: 1; text-align: right; display: flex; justify-content: flex-end; align-items: center; gap: 0.4em;">
+        <span style="font-size: 1rem; color: #333; font-weight: 500; margin-right: 0.2em;">Follow us:</span>
+        <a href="https://www.linkedin.com/company/tenafli-inc/" target="_blank" rel="noopener" class="product-social-btn" style="text-decoration: none;">LinkedIn</a>
+      </div>
     </div>
   </footer>
   <script src="main.js"></script>
-  <script>
-    // Product data
-    const products = [
-      {
-        name: 'Henrie.ai',
-        header: 'AI Financial Coach',
-        tagline: 'Democratizing access to financial coach',
-        image: 'images/henrie.png',
-        alt: 'Henrie.ai'
-      },
-      {
-        name: 'Henrie Studio',
-        header: 'Pushing Creativity Forward',
-        tagline: 'Where art, tech, and AI meet to shape the future.',
-        image: 'images/studio.png',
-        alt: 'Henrie Studio'
-      },
-      {
-        name: 'VisionAirOne',
-        header: 'For the Ones Who Matter Most',
-        tagline: 'A small, intelligent indoor drone that watches over your loved ones, and calls for help when they can\'t.',
-        image: 'images/Visionaireone.png',
-        alt: 'VisionAirOne'
-      }
-    ];
-    let current = 0;
-    let showcaseInterval;
-    let isTransitioning = false;
-    
-    function showProduct(idx) {
-      if (isTransitioning) return;
-      isTransitioning = true;
-      
-      const leftCol = document.querySelector('.showcase-left');
-      const rightCol = document.querySelector('.showcase-right');
-      
-      // Slide out current content
-      leftCol.classList.add('slide-out-left');
-      rightCol.classList.add('slide-out-right');
-      
-      setTimeout(() => {
-        // Update content
-        document.getElementById('productName').textContent = products[idx].name;
-        document.getElementById('productHeader').textContent = products[idx].header;
-        document.getElementById('productTagline').textContent = products[idx].tagline;
-        document.getElementById('productImage').src = products[idx].image;
-        document.getElementById('productImage').alt = products[idx].alt;
-        
-        // Slide in new content
-        leftCol.classList.remove('slide-out-left');
-        rightCol.classList.remove('slide-out-right');
-        leftCol.classList.add('slide-in-left');
-        rightCol.classList.add('slide-in-right');
-        
-        setTimeout(() => {
-          leftCol.classList.remove('slide-in-left');
-          rightCol.classList.remove('slide-in-right');
-          isTransitioning = false;
-        }, 500);
-      }, 500);
-    }
-    function startShowcase() {
-      const initial = document.getElementById('heroInitial');
-      const showcase = document.getElementById('heroShowcase');
-      const ctaButton = document.querySelector('.hero-cta');
-      
-      // First fade out the button
-      ctaButton.classList.add('fade-out');
-      
-      // Then slide up the text and bring in showcase
-      setTimeout(() => {
-        initial.classList.add('slide-out');
-        setTimeout(() => {
-          showcase.style.display = 'flex';
-          showcase.classList.add('slide-in');
-          showProduct(0);
-          showcaseInterval = setInterval(() => {
-            current = (current + 1) % products.length;
-            showProduct(current);
-          }, 6000);
-          setTimeout(() => {
-            showcase.classList.remove('slide-in');
-          },700);
-        }, 1800);
-      }, 800);
-    }
-    setTimeout(startShowcase, 10000);
-  </script>
 </body>
 </html>
