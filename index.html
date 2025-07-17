@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tenafli – Reimagining what's possible</title>
-  <link rel="icon" type="image/png" href="https://d1urfnzriat6s6.cloudfront.net/public/assets/tenafli_icon.png">
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,78 +13,55 @@
   <header class="header">
     <div class="logo">Tenafli</div>
     <nav class="nav">
-      <div class="nav-dropdown">
-        <a href="#products" class="dropdown-toggle">Products</a>
-        <div class="dropdown-menu">
-          <a href="https://www.henrie.ai/" target="_blank" rel="noopener">Henrie.ai</a>
-          <a href="https://www.youtube.com/@henriestudio" target="_blank" rel="noopener">Henrie Studio</a>
-          <a href="https://visionairone.com/" target="_blank" rel="noopener">VisionAirOne</a>
-        </div>
-      </div>
-      <a href="https://blog.henrie.ai/" target="_blank" rel="noopener">Blog</a>
-      <a href="#contact" class="contact-link">Contact Us</a>
+      <a href="#home">HOME</a>
+      <a href="#products">PRODUCTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
     </nav>
+
   </header>
   <main>
     <section class="hero">
-      <h1 class="main-hero-title">Building AI Products That Extend Human Potential</h1>
-    </section>
-    <section class="photo-carousel-section">
-      <div class="photo-carousel" id="photo-carousel">
-        <button class="carousel-btn prev" aria-label="Previous image">&#8592;</button>
-        <div class="photo-carousel-track">
-          <div class="carousel-card">
-            <img src="images/3.png" alt="Image 3" class="carousel-photo" />
-            <div class="carousel-photo-desc">In the endless Sahara, Asha dares to hope planting seeds where none should grow.</div>
+      <div class="hero-content" id="heroContent">
+        <!-- Initial State -->
+        <div class="hero-initial" id="heroInitial">
+          <h1 class="hero-title">Reimagining life with AI.</h1>
+          <div class="hero-desc">Smarter finances. Bolder stories. Better living.</div>
+          <a href="#products" class="hero-cta">Explore Products</a>
+        </div>
+        <!-- Product Showcase State -->
+        <div class="hero-showcase" id="heroShowcase" style="display: none;">
+          <div class="showcase-left">
+            <div class="product-info">
+              <h2 class="product-name" id="productName">Henrie.ai</h2>
+              <h3 class="product-header" id="productHeader">AI Financial Coach</h3>
+              <p class="product-tagline" id="productTagline">Democratizing access to financial coach</p>
+            </div>
           </div>
-          <div class="carousel-card">
-            <img src="images/4.png" alt="Image 4" class="carousel-photo" />
-            <div class="carousel-photo-desc">See your answered questions and the rewards you've earned.</div>
-          </div>
-          <div class="carousel-card">
-            <img src="images/6.png" alt="Image 6" class="carousel-photo" />
-            <div class="carousel-photo-desc">See your financial health score and connect your bank.</div>
-          </div>
-          <div class="carousel-card">
-            <img src="images/7.png" alt="Image 7" class="carousel-photo" />
-            <div class="carousel-photo-desc">Lily brings coffee to the old man she sees sleeping on the street.</div>
-          </div>
-          <div class="carousel-card">
-            <img src="images/8.png" alt="Image 8" class="carousel-photo" />
-            <div class="carousel-photo-desc">Later, the old man returns with flowers to thank Lily for her kindness.</div>
-          </div>
-          <div class="carousel-card">
-            <img src="images/Games.png" alt="Games" class="carousel-photo" />
-            <div class="carousel-photo-desc">Explore the three signature products by Henrie Studio.</div>
-          </div>
-          <div class="carousel-card">
-            <img src="images/Visionaireone.png" alt="Visionaireone" class="carousel-photo" />
-            <div class="carousel-photo-desc">The future of visual intelligence.</div>
+          <div class="showcase-right">
+            <img src="images/henrie.png" alt="Henrie.ai" class="product-image" id="productImage">
           </div>
         </div>
-        <button class="carousel-btn next" aria-label="Next image">&#8594;</button>
       </div>
     </section>
-    <section id="products" class="products">
-      <h2>Our Products</h2>
-      <div class="product-cards">
-        <div class="product-card">
-          <h3>Henrie.ai</h3>
-          <img src="images/5.png" alt="Henrie.ai preview" class="product-image" />
-          <p>AI financial advisor and companion.</p>
-          <a href="https://www.henrie.ai/" target="_blank" rel="noopener" class="product-link">Learn More</a>
+    <section class="products-section" id="products">
+      <div class="products-content">
+        <div class="products-text">
+          <div class="products-subtitle">OUR PRODUCTS</div>
+          <h2 class="products-title">INNOVATION AT SCALE <span class="tech-emoji">🚀</span></h2>
+          <div class="products-bio">
+            Tenafli develops cutting-edge AI solutions that transform industries and empower individuals. Our products combine advanced technology with human-centered design to create meaningful impact.<br><br>
+            From personal finance to creative tools and healthcare monitoring, we're building the future of AI-powered applications.
+          </div>
+          <div class="products-social">
+            <a href="https://www.henrie.ai/" target="_blank" class="product-social-btn">Henrie.ai</a>
+            <a href="https://www.youtube.com/@henriestudio" target="_blank" class="product-social-btn">Henrie Studio</a>
+            <a href="https://visionairone.com/" target="_blank" class="product-social-btn">VisionAirOne</a>
+            <a href="https://blog.henrie.ai/" target="_blank" class="product-social-btn">Blog</a>
+          </div>
         </div>
-        <div class="product-card">
-          <h3>Henrie Studio</h3>
-          <img src="images/Games.png" alt="Henrie Studio preview" class="product-image" />
-          <p>Studio suite blending art and AI for next-gen creators.</p>
-          <a href="https://www.youtube.com/@henriestudio" target="_blank" rel="noopener" class="product-link">Learn More</a>
-        </div>
-        <div class="product-card">
-          <h3>VisionAirOne</h3>
-          <img src="images/Visionaireone.png" alt="VisionAirOne drone" class="product-image" />
-          <p>Next-level visual intelligence platform for immersive experiences.</p>
-          <a href="https://visionairone.com/" target="_blank" rel="noopener" class="product-link">Learn More</a>
+        <div class="products-photo">
+          <img src="images/8.png" alt="Tenafli Innovation" />
         </div>
       </div>
     </section>
@@ -98,21 +74,101 @@
     </div>
     <div class="footer-col footer-nav-center">
       <a href="#products">Products</a><br />
-      <a href="https://blog.henrie.ai/" target="_blank" rel="noopener">Blog</a>
+      <a href="#about">About</a>
     </div>
     <div class="footer-col footer-nav-right">
       <a href="privacy.html" class="privacy-link">Privacy Policy</a><br />
       <a href="#contact" class="contact-link">Contact Us</a>
     </div>
   </footer>
-  <div id="contact-modal" class="modal" style="display:none;">
-    <div class="modal-content">
-      <span class="close-modal">&times;</span>
-      <h2>Contact Us</h2>
-      <p>Email: <strong>info@tenafli.com</strong></p>
-      <button id="continue-email" class="cta">Continue</button>
-    </div>
-  </div>
   <script src="main.js"></script>
+  <script>
+    // Product data
+    const products = [
+      {
+        name: 'Henrie.ai',
+        header: 'AI Financial Coach',
+        tagline: 'Democratizing access to financial coach',
+        image: 'images/henrie.png',
+        alt: 'Henrie.ai'
+      },
+      {
+        name: 'Henrie Studio',
+        header: 'Pushing Creativity Forward',
+        tagline: 'Where art, tech, and AI meet to shape the future.',
+        image: 'images/studio.png',
+        alt: 'Henrie Studio'
+      },
+      {
+        name: 'VisionAirOne',
+        header: 'For the Ones Who Matter Most',
+        tagline: 'A small, intelligent indoor drone that watches over your loved ones, and calls for help when they can\'t.',
+        image: 'images/Visionaireone.png',
+        alt: 'VisionAirOne'
+      }
+    ];
+    let current = 0;
+    let showcaseInterval;
+    let isTransitioning = false;
+    
+    function showProduct(idx) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      
+      const leftCol = document.querySelector('.showcase-left');
+      const rightCol = document.querySelector('.showcase-right');
+      
+      // Slide out current content
+      leftCol.classList.add('slide-out-left');
+      rightCol.classList.add('slide-out-right');
+      
+      setTimeout(() => {
+        // Update content
+        document.getElementById('productName').textContent = products[idx].name;
+        document.getElementById('productHeader').textContent = products[idx].header;
+        document.getElementById('productTagline').textContent = products[idx].tagline;
+        document.getElementById('productImage').src = products[idx].image;
+        document.getElementById('productImage').alt = products[idx].alt;
+        
+        // Slide in new content
+        leftCol.classList.remove('slide-out-left');
+        rightCol.classList.remove('slide-out-right');
+        leftCol.classList.add('slide-in-left');
+        rightCol.classList.add('slide-in-right');
+        
+        setTimeout(() => {
+          leftCol.classList.remove('slide-in-left');
+          rightCol.classList.remove('slide-in-right');
+          isTransitioning = false;
+        }, 500);
+      }, 500);
+    }
+    function startShowcase() {
+      const initial = document.getElementById('heroInitial');
+      const showcase = document.getElementById('heroShowcase');
+      const ctaButton = document.querySelector('.hero-cta');
+      
+      // First fade out the button
+      ctaButton.classList.add('fade-out');
+      
+      // Then slide up the text and bring in showcase
+      setTimeout(() => {
+        initial.classList.add('slide-out');
+        setTimeout(() => {
+          showcase.style.display = 'flex';
+          showcase.classList.add('slide-in');
+          showProduct(0);
+          showcaseInterval = setInterval(() => {
+            current = (current + 1) % products.length;
+            showProduct(current);
+          }, 6000);
+          setTimeout(() => {
+            showcase.classList.remove('slide-in');
+          },700);
+        }, 1800);
+      }, 800);
+    }
+    setTimeout(startShowcase, 10000);
+  </script>
 </body>
 </html>
