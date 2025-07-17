@@ -186,7 +186,7 @@ main {
   gap: 0;
   position: relative;
   margin-bottom: 0;
-  margin-top: 4rem;
+  margin-top: 6rem;
   z-index: 1;
   /* min-height: 700px; */
 }
@@ -221,7 +221,14 @@ main {
   object-fit: cover;
   position: relative;
   z-index: 1;
-  margin-bottom: 0;
+  max-width: 1200px;
+  min-height: 400px;
+  max-width: 1000px;
+  min-height: 320px;
+  max-width: 890px;
+  min-height: 260px;
+  max-width: 950px;
+  min-height: 300px;
 }
 
 .product-info {
@@ -230,7 +237,7 @@ main {
 
 .product-name {
   font-family: 'Playfair Display', serif;
-  font-size: 4rem;
+  font-size: 3.2rem;
   font-weight: 700;
   color: #232a3b;
   margin-bottom: 0.5rem;
@@ -239,7 +246,7 @@ main {
 
 .product-header {
   font-family: 'Inter', Arial, sans-serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: #d32f2f;
   margin-bottom: 1rem;
@@ -247,7 +254,7 @@ main {
 
 .product-tagline {
   font-family: 'Inter', Arial, sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   color: #232a3b;
   line-height: 1.6;
   margin-bottom: 2rem;
