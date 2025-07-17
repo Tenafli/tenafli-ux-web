@@ -24,14 +24,26 @@ body {
 
 .logo {
   font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
-  color: #232a3b;
+  color: #d32f2f;
   line-height: 1.1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.05em;
   text-align: left;
   position: absolute;
   left: 2rem;
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(211, 47, 47, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 8px rgba(211, 47, 47, 0.2));
 }
 
 .nav {
@@ -135,6 +147,14 @@ main {
 .hero-showcase.slide-in {
   animation: slideInRight 0.7s forwards;
 }
+
+.hero-initial.slide-in-left {
+  animation: slideInLeft 1s forwards;
+}
+
+.hero-showcase.slide-out-right {
+  animation: slideOutRight 1s forwards;
+}
 @keyframes slideUpAndFade {
   0% { opacity: 1; transform: translateY(0) scale(1); }
   100% { opacity: 1; transform: translateY(-80px) scale(0.7); }
@@ -152,6 +172,11 @@ main {
 }
 @keyframes slideInRight {
   0% { opacity: 0; transform: translateX(80px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-80px); }
   100% { opacity: 1; transform: translateX(0); }
 }
 
@@ -262,8 +287,8 @@ main {
   overflow-wrap: break-word;
   hyphens: auto;
   max-width: 400px;
-  text-align: center;
-  margin: 0 auto;
+  text-align: left;
+  margin: 0;
 }
 
 .product-button {
@@ -523,7 +548,11 @@ main {
     position: static;
     margin: 0 auto;
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
   .nav {
     flex-direction: column;
@@ -650,7 +679,11 @@ main {
     box-sizing: border-box;
   }
   .logo {
-    font-size: 1rem;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
   .nav {
     font-size: 0.95rem;
@@ -764,6 +797,7 @@ main {
 }
 
 @media (max-width: 400px) {
+
   .header, .hero, .hero-content, .products-section, .products-content, .footer, .hero-initial, .hero-showcase {
     max-width: 100vw;
     width: 100%;
@@ -855,6 +889,233 @@ main {
 @media (max-width: 600px) {
   .product-info, .product-name, .product-header, .product-tagline {
     text-align: center !important;
+  }
+}
+
+.tilted {
+  transform: rotate(35deg) !important;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.pushed-right {
+  transform: translateX(30px) !important;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Large screens above 13 inches (approximately 1920px width) */
+@media (min-width: 1920px) {
+  .product-name {
+    font-size: 3.84rem; /* 3.2rem * 1.2 */
+  }
+  
+  .product-header {
+    font-size: 1.8rem; /* 1.5rem * 1.2 */
+  }
+  
+  .product-tagline {
+    font-size: 1.32rem; /* 1.1rem * 1.2 */
+  }
+}
+
+/* YouTube Video Carousel Section */
+.video-carousel-section {
+  padding: 2rem 2vw;
+  margin: 2rem auto;
+  max-width: 1400px;
+}
+
+.video-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.video-carousel-track {
+  display: flex;
+  gap: 2rem;
+  transition: transform 0.5s ease-in-out;
+  width: 100%;
+}
+
+.video-item {
+  flex: 0 0 300px;
+  min-width: 300px;
+}
+
+.video-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.video-link:hover {
+  transform: translateY(-5px);
+}
+
+.video-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(30,34,48,0.1);
+  margin-bottom: 1rem;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-link:hover .video-thumbnail img {
+  transform: scale(1.05);
+}
+
+
+
+.video-title {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #232a3b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  border: 2px solid #e5e5e5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #232a3b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.carousel-arrow:hover {
+  background: #d32f2f;
+  color: white;
+  border-color: #d32f2f;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+  left: -25px;
+}
+
+.carousel-next {
+  right: -25px;
+}
+
+/* Responsive Design for Video Carousel */
+@media (max-width: 1100px) {
+  .video-carousel-section {
+    max-width: 100%;
+    padding: 3rem 1rem;
+  }
+  
+  .video-carousel-title {
+    font-size: 2rem;
+  }
+  
+  .video-item {
+    flex: 0 0 280px;
+    min-width: 280px;
+  }
+  
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .carousel-prev {
+    left: -20px;
+  }
+  
+  .carousel-next {
+    right: -20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .video-carousel-track {
+    gap: 1.5rem;
+  }
+  
+  .video-item {
+    flex: 0 0 250px;
+    min-width: 250px;
+  }
+  
+  .video-thumbnail {
+    height: 150px;
+  }
+  
+  .video-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-carousel-section {
+    padding: 2rem 0.5rem;
+  }
+  
+  .video-carousel-title {
+    font-size: 1.8rem;
+  }
+  
+  .video-carousel-subtitle {
+    font-size: 1rem;
+  }
+  
+  .video-carousel-track {
+    gap: 1rem;
+  }
+  
+  .video-item {
+    flex: 0 0 200px;
+    min-width: 200px;
+  }
+  
+  .video-thumbnail {
+    height: 120px;
+  }
+  
+  .play-button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .carousel-arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .carousel-prev {
+    left: -17px;
+  }
+  
+  .carousel-next {
+    right: -17px;
   }
 }
 
