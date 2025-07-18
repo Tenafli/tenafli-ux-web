@@ -4,7 +4,8 @@ const products = [
     name: 'Henrie.ai',
     header: 'AI Financial Coach',
     tagline: 'Democratizing access to financial coach',
-    image: 'images/henrie.png',
+    image: 'images/henrie_2.png',
+    imageSmall: 'images/henrie.png', // For smaller screens
     alt: 'Henrie.ai',
     color: '#27ae60', // Green color
     button: {
@@ -18,22 +19,27 @@ const products = [
     name: 'Henrie Studio',
     header: 'Pushing Creativity Forward',
     tagline: 'Where art, tech, and AI meet to shape the future.',
-    image: 'images/studio.png',
+    image: 'images/studio_2.png',
     alt: 'Henrie Studio',
     color: '#d32f2f', // Red color (keeping original)
     button: {
       type: 'watch',
-      text: 'Watch Reel',
+      text: 'Watch Short Films',
       url: 'https://www.youtube.com/@henriestudio'
     }
   },
   {
     name: 'VisionAirOne',
     header: 'For the Ones Who Matter Most',
-    tagline: 'A small, intelligent indoor drone that watches over your loved ones, and calls for help when they can\'t.',
+    tagline: 'Blending safety and intelligence to protect the people you love.',
     image: 'images/Visionaireone.png',
     alt: 'VisionAirOne',
-    color: '#6eeaff' // Blue color
+    color: '#6eeaff', // Blue color
+    button: {
+      type: 'watch',
+      text: 'Join Early Access',
+      url: 'https://visionairone.com/'
+    }
   }
 ];
 let current = 0;
@@ -56,8 +62,27 @@ function showProduct(idx) {
     document.getElementById('productName').textContent = products[idx].name;
     document.getElementById('productHeader').textContent = products[idx].header;
     document.getElementById('productTagline').textContent = products[idx].tagline;
-    document.getElementById('productImage').src = products[idx].image;
+    
+    // Choose image based on screen size
+    const isSmallScreen = window.innerWidth <= 1440; // 13" screens and smaller
+    const imageSrc = isSmallScreen && products[idx].imageSmall ? products[idx].imageSmall : products[idx].image;
+    document.getElementById('productImage').src = imageSrc;
     document.getElementById('productImage').alt = products[idx].alt;
+
+    // Tilt logic for last product
+    const productImage = document.getElementById('productImage');
+    if (idx === products.length - 1 && window.innerWidth >= 600 && window.innerWidth <= 1440) {
+      productImage.classList.add('tilted');
+    } else {
+      productImage.classList.remove('tilted');
+    }
+
+    // Push right logic for first product
+    if (idx === 0 && window.innerWidth >= 600 && window.innerWidth <= 1440) {
+      productImage.classList.add('pushed-right');
+    } else {
+      productImage.classList.remove('pushed-right');
+    }
     
     // Apply product-specific colors
     const productName = document.getElementById('productName');
@@ -75,15 +100,18 @@ function showProduct(idx) {
         buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="download-btn"><img src="${products[idx].button.svg}" alt="${products[idx].button.text}" style="height: 70px; width: auto;"></a>`;
       } else {
         const buttonClass = products[idx].button.type === 'download' ? 'download-btn' : 'watch-btn';
-        buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="${buttonClass}">${products[idx].button.text}</a>`;
+        const customStyle = idx === 2 ? `style="background-color: #151e29; border-color: #151e29;"` : '';
+        buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="${buttonClass}" ${customStyle}>${products[idx].button.text}</a>`;
       }
     } else {
       buttonContainer.innerHTML = '';
     }
 
-    // Slide in new content
+    // Remove slide-out classes and slide in new content
     leftCol.classList.remove('slide-out-left');
     rightCol.classList.remove('slide-out-right');
+    leftCol.classList.remove('slide-in-left');
+    rightCol.classList.remove('slide-in-right');
     leftCol.classList.add('slide-in-left');
     rightCol.classList.add('slide-in-right');
 
@@ -95,10 +123,68 @@ function showProduct(idx) {
   }, 1000);
 }
 
-function startShowcase() {
+function showHeroInitial() {
   const initial = document.getElementById('heroInitial');
   const showcase = document.getElementById('heroShowcase');
   const ctaButton = document.querySelector('.hero-cta');
+
+  // Clear the current interval
+  if (showcaseInterval) {
+    clearInterval(showcaseInterval);
+  }
+
+  // Hide showcase content immediately to prevent showing last product
+  const productName = document.getElementById('productName');
+  const productHeader = document.getElementById('productHeader');
+  const productTagline = document.getElementById('productTagline');
+  const productImage = document.getElementById('productImage');
+  const productButton = document.getElementById('productButton');
+  
+  productName.style.opacity = '0';
+  productHeader.style.opacity = '0';
+  productTagline.style.opacity = '0';
+  productImage.style.opacity = '0';
+  productButton.style.opacity = '0';
+
+  // Slide out showcase
+  showcase.classList.add('slide-out-right');
+  
+  setTimeout(() => {
+    showcase.style.display = 'none';
+    // Clear content after hiding
+    productName.textContent = '';
+    productHeader.textContent = '';
+    productTagline.textContent = '';
+    productImage.src = '';
+    productButton.innerHTML = '';
+    
+    initial.style.display = 'block';
+    initial.classList.remove('shrink-out');
+    initial.classList.add('slide-in-left');
+    
+    // Reset CTA button
+    ctaButton.classList.remove('fade-out');
+    
+    setTimeout(() => {
+      initial.classList.remove('slide-in-left');
+      
+      // After showing hero initial, start the showcase cycle again
+      setTimeout(() => {
+        startShowcaseCycle();
+      }, 5000); // Show hero initial for 5 seconds
+    }, 1000);
+  }, 1000);
+}
+
+function startShowcaseCycle() {
+  const initial = document.getElementById('heroInitial');
+  const showcase = document.getElementById('heroShowcase');
+  const ctaButton = document.querySelector('.hero-cta');
+
+  // Clear any existing interval
+  if (showcaseInterval) {
+    clearInterval(showcaseInterval);
+  }
 
   // First fade out the button
   ctaButton.classList.add('fade-out');
@@ -109,19 +195,171 @@ function startShowcase() {
     setTimeout(() => {
       initial.style.display = 'none';
       showcase.style.display = 'flex';
+      showcase.classList.remove('slide-out-right'); // Remove any previous slide-out class
       showcase.classList.add('slide-in');
+      current = 0; // Reset to first product
+      
+      // Reset opacity of showcase elements
+      document.getElementById('productName').style.opacity = '1';
+      document.getElementById('productHeader').style.opacity = '1';
+      document.getElementById('productTagline').style.opacity = '1';
+      document.getElementById('productImage').style.opacity = '1';
+      document.getElementById('productButton').style.opacity = '1';
+      
       showProduct(0);
       showcaseInterval = setInterval(() => {
-        current = (current + 1) % products.length;
-        showProduct(current);
-      }, 10000);
+        current = (current + 1) % (products.length + 1); // +1 for hero initial
+        if (current === products.length) {
+          // Show hero initial
+          showHeroInitial();
+        } else {
+          showProduct(current);
+        }
+      }, 5000);
       setTimeout(() => {
         showcase.classList.remove('slide-in');
-      },700);
+      }, 700);
     }, 3500); // match the shrink-out transition (3.5s)
   }, 0);
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+function startShowcase() {
+  // Initial delay before starting the showcase cycle
+  setTimeout(() => {
+    startShowcaseCycle();
+  }, 2000);
+}
+
+// Video Carousel functionality
+let currentVideoIndex = 0;
+const videoItems = document.querySelectorAll('.video-item');
+const videoTrack = document.getElementById('videoCarouselTrack');
+let carouselInterval;
+let isAutoRotating = true;
+const originalVideoCount = 5; // Number of original videos (before duplication)
+
+function moveCarousel(direction) {
+  if (!videoTrack) return;
+  
+  const totalVideos = videoItems.length;
+  const itemWidth = 300 + 32; // video width + gap
+  
+  if (direction === 1) {
+    currentVideoIndex++;
+    
+    // If we've reached the end of the original set, reset to beginning seamlessly
+    if (currentVideoIndex >= originalVideoCount) {
+      // Wait for transition to complete, then reset without animation
+      setTimeout(() => {
+        videoTrack.style.transition = 'none';
+        currentVideoIndex = 0;
+        videoTrack.style.transform = `translateX(0px)`;
+        // Re-enable transition after reset
+        setTimeout(() => {
+          videoTrack.style.transition = 'transform 0.5s ease-in-out';
+        }, 10);
+      }, 500);
+    }
+  } else {
+    currentVideoIndex--;
+    
+    // If we've gone before the first video, jump to the end of original set
+    if (currentVideoIndex < 0) {
+      setTimeout(() => {
+        videoTrack.style.transition = 'none';
+        currentVideoIndex = originalVideoCount - 1;
+        videoTrack.style.transform = `translateX(${-currentVideoIndex * itemWidth}px)`;
+        setTimeout(() => {
+          videoTrack.style.transition = 'transform 0.5s ease-in-out';
+        }, 10);
+      }, 500);
+    }
+  }
+  
+  const translateX = -currentVideoIndex * itemWidth;
+  videoTrack.style.transform = `translateX(${translateX}px)`;
+  
+  // Update arrow states
+  const prevArrow = document.querySelector('.carousel-prev');
+  const nextArrow = document.querySelector('.carousel-next');
+  
+  if (prevArrow) {
+    prevArrow.style.opacity = '1'; // Always enabled since we loop
+    prevArrow.style.pointerEvents = 'auto';
+  }
+  
+  if (nextArrow) {
+    nextArrow.style.opacity = '1'; // Always enabled since we loop
+    nextArrow.style.pointerEvents = 'auto';
+  }
+}
+
+function startCarouselAutoRotation() {
+  if (carouselInterval) {
+    clearInterval(carouselInterval);
+  }
+  
+  carouselInterval = setInterval(() => {
+    if (isAutoRotating) {
+      moveCarousel(1); // Move to next video
+    }
+  }, 4000); // Change video every 4 seconds
+}
+
+function stopCarouselAutoRotation() {
+  if (carouselInterval) {
+    clearInterval(carouselInterval);
+    carouselInterval = null;
+  }
+}
+
+function toggleCarouselAutoRotation() {
+  isAutoRotating = !isAutoRotating;
+  if (isAutoRotating) {
+    startCarouselAutoRotation();
+  } else {
+    stopCarouselAutoRotation();
+  }
+}
+
+// Burger Menu functionality
+function toggleBurgerMenu() {
+  const burgerMenu = document.getElementById('burgerMenu');
+  const nav = document.querySelector('.nav');
+  
+  burgerMenu.classList.toggle('active');
+  nav.classList.toggle('active');
+}
+
+// Close menu when clicking on a link
+function closeMenu() {
+  const burgerMenu = document.getElementById('burgerMenu');
+  const nav = document.querySelector('.nav');
+  
+  burgerMenu.classList.remove('active');
+  nav.classList.remove('active');
+}
+
+// Initialize carousel on page load
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize video carousel
+  if (videoTrack) {
+    moveCarousel(0); // Set initial state
+    startCarouselAutoRotation(); // Start auto-rotation
+  }
+  
+  // Add burger menu event listeners
+  const burgerMenu = document.getElementById('burgerMenu');
+  if (burgerMenu) {
+    burgerMenu.addEventListener('click', toggleBurgerMenu);
+  }
+  
+  // Close menu when clicking on navigation links
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+  
+  // Existing showcase initialization
   setTimeout(startShowcase, 2000);
 });
