@@ -115,6 +115,13 @@ function showProduct(idx) {
     leftCol.classList.add('slide-in-left');
     rightCol.classList.add('slide-in-right');
 
+    // Show fields after updating content
+    document.getElementById('productName').style.opacity = '1';
+    document.getElementById('productHeader').style.opacity = '1';
+    document.getElementById('productTagline').style.opacity = '1';
+    document.getElementById('productImage').style.opacity = '1';
+    document.getElementById('productButton').style.opacity = '1';
+
     setTimeout(() => {
       leftCol.classList.remove('slide-in-left');
       rightCol.classList.remove('slide-in-right');
@@ -194,18 +201,21 @@ function startShowcaseCycle() {
     initial.classList.add('shrink-out');
     setTimeout(() => {
       initial.style.display = 'none';
+      // Clear product fields and hide them before showing showcase
+      document.getElementById('productName').textContent = '';
+      document.getElementById('productHeader').textContent = '';
+      document.getElementById('productTagline').textContent = '';
+      document.getElementById('productImage').src = '';
+      document.getElementById('productButton').innerHTML = '';
+      document.getElementById('productName').style.opacity = '0';
+      document.getElementById('productHeader').style.opacity = '0';
+      document.getElementById('productTagline').style.opacity = '0';
+      document.getElementById('productImage').style.opacity = '0';
+      document.getElementById('productButton').style.opacity = '0';
       showcase.style.display = 'flex';
       showcase.classList.remove('slide-out-right'); // Remove any previous slide-out class
       showcase.classList.add('slide-in');
       current = 0; // Reset to first product
-      
-      // Reset opacity of showcase elements
-      document.getElementById('productName').style.opacity = '1';
-      document.getElementById('productHeader').style.opacity = '1';
-      document.getElementById('productTagline').style.opacity = '1';
-      document.getElementById('productImage').style.opacity = '1';
-      document.getElementById('productButton').style.opacity = '1';
-      
       showProduct(0);
       showcaseInterval = setInterval(() => {
         current = (current + 1) % (products.length + 1); // +1 for hero initial
