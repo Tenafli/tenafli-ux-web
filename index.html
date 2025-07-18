@@ -11,14 +11,19 @@
 </head>
 <body class="light-theme">
   <header class="header">
-    <div class="logo">Tenafli</div>
     <nav class="nav">
-      <a href="#home">HOME</a>
-      <a href="https://www.henrie.ai" target="_blank">HenrieAI</a>
-      <a href="http://studio.henrie.ai/" target="_blank">HenrieStudio</a>
-      <a href="https://visionairone.com/" target="_blank">VisionAirOne</a>
+      <div class="logo">Tenafli</div>
+      <div class="nav-menu">
+        <a href="https://www.henrie.ai" target="_blank">HenrieAI</a>
+        <a href="http://studio.henrie.ai/" target="_blank">HenrieStudio</a>
+        <a href="https://visionairone.com/" target="_blank">VisionAirOne</a>
+      </div>
     </nav>
-
+    <div class="burger-menu" id="burgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
   </header>
   <main>
     <section class="hero">
@@ -44,7 +49,7 @@
           </div>
         </div>
     </section>
-    <section class="products-section" id="products">
+    <!-- <section class="products-section" id="products">
       <div class="products-content">
         <div class="products-text">
           <div class="products-subtitle">OUR PRODUCTS</div>
@@ -64,7 +69,52 @@
           <img src="images/8.png" alt="Tenafli Innovation" />
         </div>
       </div>
+    </section> -->
+    
+    <!-- More about our Work Section -->
+    <section class="work-section">
+      <div class="work-content">
+        <div class="work-header">
+          <div class="work-subtitle">MORE ABOUT OUR WORK</div>
+          <h2 class="work-title">BUILDING THE FUTURE <span class="tech-emoji">🔮</span></h2>
+          <div class="work-bio">
+            Discover how our products are transforming industries and empowering individuals. Each tile represents a key area of our innovation and impact.
+          </div>
+        </div>
+        <div class="work-tiles">
+          <div class="work-tile henrie-ai">
+            <div class="tile-content">
+              <div class="tile-icon">💰</div>
+              <h3 class="tile-title">Henrie.ai</h3>
+              <p class="tile-description">Democratizing access to financial coaching through AI-powered insights and personalized guidance.</p>
+              <a href="https://www.henrie.ai" target="_blank" class="tile-link">Learn More →</a>
+            </div>
+            <div class="tile-background"></div>
+          </div>
+          
+          <div class="work-tile henrie-studio">
+            <div class="tile-content">
+              <div class="tile-icon">🎬</div>
+              <h3 class="tile-title">Henrie Studio</h3>
+              <p class="tile-description">Pushing creativity forward with AI-powered storytelling and innovative filmmaking techniques.</p>
+              <a href="https://www.youtube.com/@henriestudio" target="_blank" class="tile-link">Watch Films →</a>
+            </div>
+            <div class="tile-background"></div>
+          </div>
+          
+          <div class="work-tile visionair-one">
+            <div class="tile-content">
+              <div class="tile-icon">🛡️</div>
+              <h3 class="tile-title">VisionAirOne</h3>
+              <p class="tile-description">Blending safety and intelligence to protect the people you love with advanced monitoring.</p>
+              <a href="https://visionairone.com/" target="_blank" class="tile-link">Join Early Access →</a>
+            </div>
+            <div class="tile-background"></div>
+          </div>
+        </div>
+      </div>
     </section>
+    
     <!-- YouTube Video Carousel Section -->
     <section class="video-carousel-section">
       <div class="video-carousel">
@@ -72,19 +122,19 @@
           <div class="video-carousel-track" id="videoCarouselTrack">
             <!-- Original videos -->
             <div class="video-item">
-              <a href="https://www.youtube.com/watch?v=Id11aN65MyE&t=21s" target="_blank" class="video-link">
+              <a href="https://www.youtube.com/watch?v=3ChdLACs9zY" target="_blank" class="video-link">
                 <div class="video-thumbnail">
-                  <img src="https://img.youtube.com/vi/Id11aN65MyE/maxresdefault.jpg" alt="Video 1" onerror="this.src='https://img.youtube.com/vi/Id11aN65MyE/hqdefault.jpg'">
+                  <img src="https://img.youtube.com/vi/3ChdLACs9zY/maxresdefault.jpg" alt="Video 1" onerror="this.src='https://img.youtube.com/vi/3ChdLACs9zY/hqdefault.jpg'">
                 </div>
-                <h3 class="video-title">Glint Ep.02: Treasure Seeker</h3>
+                <h3 class="video-title">Glint Ep.01: Lily and the Old Man</h3>
               </a>
             </div>
             <div class="video-item">
-              <a href="https://www.youtube.com/watch?v=3ChdLACs9zY" target="_blank" class="video-link">
+              <a href="https://www.youtube.com/watch?v=Id11aN65MyE&t=21s" target="_blank" class="video-link">
                 <div class="video-thumbnail">
-                  <img src="https://img.youtube.com/vi/3ChdLACs9zY/maxresdefault.jpg" alt="Video 2" onerror="this.src='https://img.youtube.com/vi/3ChdLACs9zY/hqdefault.jpg'">
+                  <img src="https://img.youtube.com/vi/Id11aN65MyE/maxresdefault.jpg" alt="Video 2" onerror="this.src='https://img.youtube.com/vi/Id11aN65MyE/hqdefault.jpg'">
                 </div>
-                <h3 class="video-title">Glint Ep.01: Lily and the Old Man</h3>
+                <h3 class="video-title">Glint Ep.02: Treasure Seeker</h3>
               </a>
             </div>
             <div class="video-item">
@@ -113,19 +163,19 @@
             </div>
             <!-- Duplicate videos for seamless loop -->
             <div class="video-item">
-              <a href="https://www.youtube.com/watch?v=Id11aN65MyE&t=21s" target="_blank" class="video-link">
+              <a href="https://www.youtube.com/watch?v=3ChdLACs9zY" target="_blank" class="video-link">
                 <div class="video-thumbnail">
-                  <img src="https://img.youtube.com/vi/Id11aN65MyE/maxresdefault.jpg" alt="Video 1" onerror="this.src='https://img.youtube.com/vi/Id11aN65MyE/hqdefault.jpg'">
+                  <img src="https://img.youtube.com/vi/3ChdLACs9zY/maxresdefault.jpg" alt="Video 1" onerror="this.src='https://img.youtube.com/vi/3ChdLACs9zY/hqdefault.jpg'">
                 </div>
-                <h3 class="video-title">Glint Ep.02: Treasure Seeker</h3>
+                <h3 class="video-title">Glint Ep.01: Lily and the Old Man</h3>
               </a>
             </div>
             <div class="video-item">
-              <a href="https://www.youtube.com/watch?v=3ChdLACs9zY" target="_blank" class="video-link">
+              <a href="https://www.youtube.com/watch?v=Id11aN65MyE&t=21s" target="_blank" class="video-link">
                 <div class="video-thumbnail">
-                  <img src="https://img.youtube.com/vi/3ChdLACs9zY/maxresdefault.jpg" alt="Video 2" onerror="this.src='https://img.youtube.com/vi/3ChdLACs9zY/hqdefault.jpg'">
+                  <img src="https://img.youtube.com/vi/Id11aN65MyE/maxresdefault.jpg" alt="Video 2" onerror="this.src='https://img.youtube.com/vi/Id11aN65MyE/hqdefault.jpg'">
                 </div>
-                <h3 class="video-title">Glint Ep.01: Lily and the Old Man</h3>
+                <h3 class="video-title">Glint Ep.02: Treasure Seeker</h3>
               </a>
             </div>
             <div class="video-item">

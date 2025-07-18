@@ -4,7 +4,8 @@ const products = [
     name: 'Henrie.ai',
     header: 'AI Financial Coach',
     tagline: 'Democratizing access to financial coach',
-    image: 'images/henrie.png',
+    image: 'images/henrie_2.png',
+    imageSmall: 'images/henrie.png', // For smaller screens
     alt: 'Henrie.ai',
     color: '#27ae60', // Green color
     button: {
@@ -61,7 +62,11 @@ function showProduct(idx) {
     document.getElementById('productName').textContent = products[idx].name;
     document.getElementById('productHeader').textContent = products[idx].header;
     document.getElementById('productTagline').textContent = products[idx].tagline;
-    document.getElementById('productImage').src = products[idx].image;
+    
+    // Choose image based on screen size
+    const isSmallScreen = window.innerWidth <= 1440; // 13" screens and smaller
+    const imageSrc = isSmallScreen && products[idx].imageSmall ? products[idx].imageSmall : products[idx].image;
+    document.getElementById('productImage').src = imageSrc;
     document.getElementById('productImage').alt = products[idx].alt;
 
     // Tilt logic for last product
@@ -317,6 +322,24 @@ function toggleCarouselAutoRotation() {
   }
 }
 
+// Burger Menu functionality
+function toggleBurgerMenu() {
+  const burgerMenu = document.getElementById('burgerMenu');
+  const nav = document.querySelector('.nav');
+  
+  burgerMenu.classList.toggle('active');
+  nav.classList.toggle('active');
+}
+
+// Close menu when clicking on a link
+function closeMenu() {
+  const burgerMenu = document.getElementById('burgerMenu');
+  const nav = document.querySelector('.nav');
+  
+  burgerMenu.classList.remove('active');
+  nav.classList.remove('active');
+}
+
 // Initialize carousel on page load
 document.addEventListener('DOMContentLoaded', function() {
   // Initialize video carousel
@@ -324,6 +347,18 @@ document.addEventListener('DOMContentLoaded', function() {
     moveCarousel(0); // Set initial state
     startCarouselAutoRotation(); // Start auto-rotation
   }
+  
+  // Add burger menu event listeners
+  const burgerMenu = document.getElementById('burgerMenu');
+  if (burgerMenu) {
+    burgerMenu.addEventListener('click', toggleBurgerMenu);
+  }
+  
+  // Close menu when clicking on navigation links
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
   
   // Existing showcase initialization
   setTimeout(startShowcase, 2000);
