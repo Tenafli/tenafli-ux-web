@@ -124,4 +124,49 @@ function startShowcase() {
 
 document.addEventListener('DOMContentLoaded', function () {
   setTimeout(startShowcase, 2000);
+
+  // --- GA4 Button Click Tracking ---
+  // Track all <a> and <button> clicks
+  function trackButtonClick(e) {
+    let label = e.target.innerText || e.target.alt || e.target.className || e.target.id || 'unknown';
+    let section = e.target.getAttribute('data-ga-section');
+    // If the click is on an <img> inside a button or link, get parent
+    if ((e.target.tagName === 'IMG' || e.target.tagName === 'SVG') && e.target.parentElement) {
+      label = e.target.parentElement.innerText || e.target.parentElement.className || e.target.parentElement.id || 'img-button';
+      section = e.target.parentElement.getAttribute('data-ga-section');
+    }
+    gtag('event', 'button_click', {
+      event_category: 'engagement',
+      event_label: label,
+      element_tag: e.target.tagName,
+      event_section: section || 'unknown'
+    });
+  }
+  // Attach to all <a> and <button> elements
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('click', trackButtonClick);
+  });
+
+  // --- GA4 Scroll Depth Tracking ---
+  let scrollTracked = {25: false, 50: false, 75: false, 100: false};
+  function trackScrollDepth() {
+    const scrollTop = window.scrollY || window.pageYOffset;
+    const docHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+    const winHeight = window.innerHeight;
+    const scrollPercent = Math.round(((scrollTop + winHeight) / docHeight) * 100);
+    [25, 50, 75, 100].forEach(depth => {
+      if (!scrollTracked[depth] && scrollPercent >= depth) {
+        gtag('event', 'scroll_depth', {
+          event_category: 'engagement',
+          event_label: depth + '%',
+          value: depth
+        });
+        scrollTracked[depth] = true;
+      }
+    });
+  }
+  window.addEventListener('scroll', trackScrollDepth);
 });

@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S4P5F99RE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5S4P5F99RE');
+  </script>
 </head>
 <body class="light-theme">
   <header class="header">
@@ -27,7 +35,7 @@
         <div class="hero-initial" id="heroInitial">
           <h1 class="hero-title">Reimagining life with AI.</h1>
           <div class="hero-desc">Smarter finances. Bolder stories. Better living.</div>
-          <a href="#products" class="hero-cta">Explore Products</a>
+          <a href="#products" class="hero-cta" data-ga-section="hero">Explore Products</a>
         </div>
         <!-- Product Showcase State -->
         <div class="hero-showcase" id="heroShowcase" style="display: none;">
@@ -55,10 +63,10 @@
             From personal finance to creative tools and healthcare monitoring, we're building the future of AI-powered applications.
           </div>
           <div class="products-social">
-            <a href="https://www.henrie.ai/" target="_blank" class="product-social-btn">Henrie.ai</a>
-            <a href="https://www.youtube.com/@henriestudio" target="_blank" class="product-social-btn">Henrie Studio</a>
-            <a href="https://visionairone.com/" target="_blank" class="product-social-btn">VisionAirOne</a>
-            <a href="https://blog.henrie.ai/" target="_blank" class="product-social-btn">Blog</a>
+            <a href="https://www.henrie.ai/" target="_blank" class="product-social-btn" data-ga-section="products">Henrie.ai</a>
+            <a href="https://www.youtube.com/@henriestudio" target="_blank" class="product-social-btn" data-ga-section="products">Henrie Studio</a>
+            <a href="https://visionairone.com/" target="_blank" class="product-social-btn" data-ga-section="products">VisionAirOne</a>
+            <a href="https://blog.henrie.ai/" target="_blank" class="product-social-btn" data-ga-section="products">Blog</a>
           </div>
         </div>
         <div class="products-photo">
@@ -77,7 +85,7 @@
       </div>
       <div style="flex: 1; text-align: right; display: flex; justify-content: flex-end; align-items: center; gap: 0.4em;">
         <span style="font-size: 1rem; color: #333; font-weight: 500; margin-right: 0.2em;">Follow us:</span>
-        <a href="https://www.linkedin.com/company/tenafli-inc/" target="_blank" rel="noopener" class="product-social-btn" style="text-decoration: none;">LinkedIn</a>
+        <a href="https://www.linkedin.com/company/tenafli-inc/" target="_blank" rel="noopener" class="product-social-btn" style="text-decoration: none;" data-ga-section="footer">LinkedIn</a>
       </div>
     </div>
   </footer>
