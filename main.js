@@ -34,6 +34,7 @@ const products = [
     tagline: 'Creating Joyful Moments Every Day',
     image: 'images/tenafli-elderly-1.png',
     imageSmall: 'images/tenafli-elderly-1-small.png', // For smaller screens
+    imageMobile: 'images/tenafli-elderly-1.png', // For mobile devices
     alt: 'AgeFully',
     color: '#8B4513', // Warm brown color from AgeFully website
     button: {
@@ -78,8 +79,17 @@ function showProduct(idx) {
     document.getElementById('productTagline').textContent = products[idx].tagline;
     
     // Choose image based on screen size
+    const isMobile = window.innerWidth <= 768; // Mobile devices
     const isSmallScreen = window.innerWidth <= 1440; // 13" screens and smaller
-    const imageSrc = isSmallScreen && products[idx].imageSmall ? products[idx].imageSmall : products[idx].image;
+    
+    let imageSrc;
+    if (isMobile && products[idx].imageMobile) {
+      imageSrc = products[idx].imageMobile;
+    } else if (isSmallScreen && products[idx].imageSmall) {
+      imageSrc = products[idx].imageSmall;
+    } else {
+      imageSrc = products[idx].image;
+    }
     document.getElementById('productImage').src = imageSrc;
     document.getElementById('productImage').alt = products[idx].alt;
 
