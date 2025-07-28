@@ -615,6 +615,27 @@ main {
   margin-top: 2rem;
 }
 
+/* For screens greater than 13 inches (1440px), fit all tiles in one line */
+@media (min-width: 1441px) {
+  .work-tiles {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .work-tile {
+    padding: 2rem;
+    min-height: 280px;
+  }
+  
+  .tile-title {
+    font-size: 1.8rem;
+  }
+  
+  .tile-description {
+    font-size: 1rem;
+  }
+}
+
 .work-tile {
   position: relative;
   background: #fff;
