@@ -29,6 +29,20 @@ const products = [
     }
   },
   {
+    name: 'AgeFully',
+    header: 'Age with Purpose, Connect with Joy.',
+    tagline: 'Creating Joyful Moments Every Day',
+    image: 'images/tenafli-elderly-1.png',
+    imageSmall: 'images/tenafli-elderly-1-small.png', // For smaller screens
+    alt: 'AgeFully',
+    color: '#8B4513', // Warm brown color from AgeFully website
+    button: {
+      type: 'agefully',
+      text: 'Join The Waitlist',
+      url: 'https://agefully.ai/'
+    }
+  },
+  {
     name: 'VisionAirOne',
     header: 'For the Ones Who Matter Most',
     tagline: 'Blending safety and intelligence to protect the people you love.',
@@ -83,6 +97,8 @@ function showProduct(idx) {
     } else {
       productImage.classList.remove('pushed-right');
     }
+
+
     
     // Apply product-specific colors
     const productName = document.getElementById('productName');
@@ -98,9 +114,12 @@ function showProduct(idx) {
     if (products[idx].button) {
       if (products[idx].button.type === 'download' && products[idx].button.svg) {
         buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="download-btn"><img src="${products[idx].button.svg}" alt="${products[idx].button.text}" style="height: 70px; width: auto;"></a>`;
+      } else if (products[idx].button.type === 'agefully') {
+        // Special styling for AgeFully button
+        buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="agefully-btn">${products[idx].button.text}</a>`;
       } else {
         const buttonClass = products[idx].button.type === 'download' ? 'download-btn' : 'watch-btn';
-        const customStyle = idx === 2 ? `style="background-color: #151e29; border-color: #151e29;"` : '';
+        const customStyle = idx === 3 ? `style="background-color: #151e29; border-color: #151e29;"` : '';
         buttonContainer.innerHTML = `<a href="${products[idx].button.url}" target="_blank" class="${buttonClass}" ${customStyle}>${products[idx].button.text}</a>`;
       }
     } else {
