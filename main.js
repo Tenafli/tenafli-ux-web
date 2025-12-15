@@ -1,17 +1,18 @@
 // Product data
 const products = [
   {
-    name: 'Henrie.ai',
-    header: 'AI Financial Coach',
-    tagline: 'Democratizing access to financial coach',
-    image: 'images/henrie_2.png',
-    imageSmall: 'images/henrie.png', // For smaller screens
-    alt: 'Henrie.ai',
-    color: '#27ae60', // Green color
+    name: 'AgeFully',
+    header: 'Age with Purpose, Connect with Joy.',
+    tagline: 'Creating Joyful Moments Every Day',
+    image: 'images/tenafli-elderly-1.png',
+    imageSmall: 'images/tenafli-elderly-1-small.png', // For smaller screens
+    imageMobile: 'images/tenafli-elderly-1.png', // For mobile devices
+    alt: 'AgeFully',
+    color: '#8B4513', // Warm brown color from AgeFully website (used only for non-gradient cases)
     button: {
       type: 'download',
       text: 'Download on the App Store',
-      url: 'https://apps.apple.com/app/henrie-ai/id1234567890',
+      url: 'https://apps.apple.com/us/app/agefully-wellness-for-seniors/id6749032101',
       svg: 'images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
     }
   },
@@ -29,21 +30,6 @@ const products = [
     }
   },
   {
-    name: 'AgeFully',
-    header: 'Age with Purpose, Connect with Joy.',
-    tagline: 'Creating Joyful Moments Every Day',
-    image: 'images/tenafli-elderly-1.png',
-    imageSmall: 'images/tenafli-elderly-1-small.png', // For smaller screens
-    imageMobile: 'images/tenafli-elderly-1.png', // For mobile devices
-    alt: 'AgeFully',
-    color: '#8B4513', // Warm brown color from AgeFully website
-    button: {
-      type: 'agefully',
-      text: 'Join The Waitlist',
-      url: 'https://agefully.ai/'
-    }
-  },
-  {
     name: 'VisionAirOne',
     header: 'For the Ones Who Matter Most',
     tagline: 'Blending safety and intelligence to protect the people you love.',
@@ -56,6 +42,23 @@ const products = [
       url: 'https://visionairone.com/'
     }
   }
+  /*
+  {
+    name: 'Henrie.ai',
+    header: 'AI Financial Coach',
+    tagline: 'Democratizing access to financial coach',
+    image: 'images/henrie_2.png',
+    imageSmall: 'images/henrie.png', // For smaller screens
+    alt: 'Henrie.ai',
+    color: '#27ae60', // Green color
+    button: {
+      type: 'download',
+      text: 'Download on the App Store',
+      url: 'https://apps.apple.com/app/henrie-ai/id1234567890',
+      svg: 'images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
+    }
+  }
+  */
 ];
 let current = 0;
 let showcaseInterval;
@@ -114,10 +117,23 @@ function showProduct(idx) {
     const productName = document.getElementById('productName');
     const productHeader = document.getElementById('productHeader');
     const productTagline = document.getElementById('productTagline');
-    
-    productName.style.color = products[idx].color;
-    productHeader.style.color = '#232a3b';
-    productTagline.style.color = '';
+
+    // Reset any previous AgeFully gradient classes / inline colors
+    [productName, productHeader, productTagline].forEach(el => {
+      el.classList.remove('agefully-gradient-text');
+      el.style.color = '';
+    });
+
+    if (products[idx].name === 'AgeFully') {
+      // Only the AgeFully product name should use the solid AgeFully purple
+      productName.classList.add('agefully-gradient-text');
+      productHeader.style.color = '#232a3b';
+      productTagline.style.color = '';
+    } else {
+      productName.style.color = products[idx].color;
+      productHeader.style.color = '#232a3b';
+      productTagline.style.color = '';
+    }
 
     // Update button
     const buttonContainer = document.getElementById('productButton');
@@ -361,6 +377,140 @@ function toggleCarouselAutoRotation() {
   }
 }
 
+// Test API connectivity
+async function testAPI() {
+  try {
+    console.log('Testing API connectivity...');
+    const response = await fetch('https://prometheus.tenafli.com/articles/get-all', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        // Match Agefully web, which uses x-tenafli-platform: 'agefully'
+        'x-tenafli-platform': 'agefully'
+      }
+    });
+    
+    console.log('API Response status:', response.status);
+    console.log('API Response headers:', response.headers);
+    
+    if (response.ok) {
+      const data = await response.json();
+      console.log('API Test successful:', data);
+      return true;
+    } else {
+      console.error('API Test failed with status:', response.status);
+      return false;
+    }
+  } catch (error) {
+    console.error('API Test error:', error);
+    return false;
+  }
+}
+
+// Articles functionality
+async function loadArticles() {
+  try {
+    console.log('Loading articles for Tenafli...');
+    console.log('Making request to: https://prometheus.tenafli.com/articles/get-all');
+    console.log('Headers:', {
+      'Content-Type': 'application/json',
+      'x-tenafli-platform': 'agefully'
+    });
+    
+    const response = await fetch('https://prometheus.tenafli.com/articles/get-all', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        // Match Agefully web client header so API returns articles
+        'x-tenafli-platform': 'agefully'
+      }
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('API Error Response:', errorText);
+      throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+    }
+
+    const data = await response.json();
+    console.log('Articles data received:', data);
+    console.log('Number of articles:', data.articles ? data.articles.length : 0);
+    
+    const articlesContainer = document.getElementById('articles-container');
+    console.log('Articles container found:', !!articlesContainer);
+    
+    if (articlesContainer && data.articles && data.articles.length > 0) {
+      // Clear existing content
+      articlesContainer.innerHTML = '';
+      
+      // Display all articles from API
+      data.articles.forEach((article, index) => {
+        console.log(`Processing article ${index}:`, article);
+        
+        const articleCard = document.createElement('div');
+        articleCard.className = 'article-card';
+        
+        // Extract content from the article – match Agefully mapping so text & image align
+        const content = article.content || {};
+        const seo = article.seo || {};
+        const title = content.title || seo.title || article.slug || 'Untitled Article';
+        const description = content.description || content.excerpt || seo.description || '';
+        const imageUrl = content.image || content.image_url || '';
+        const tags = article.tags || '';
+        const slug = article.slug || '';
+
+        // Process tags – same logic as Agefully (up to 3 tags)
+        let tagsHTML = '';
+        if (tags) {
+          const tagArray = tags.split(',')
+            .map(tag => tag.trim())
+            .filter(tag => tag)
+            .slice(0, 3);
+          tagsHTML = tagArray.map(tag =>
+            `<span class="tag-item">${tag}</span>`
+          ).join('');
+        }
+
+        articleCard.innerHTML = `
+          ${imageUrl ? `<img src="${imageUrl}" alt="${title}" class="article-image" onerror="this.style.display='none'">` : ''}
+          <div class="article-info">
+            ${tagsHTML ? `<div class="article-tags">${tagsHTML}</div>` : ''}
+            <h3 class="article-title">${title}</h3>
+            <p class="article-excerpt">${description}</p>
+            <span class="article-card-link">Read More →</span>
+          </div>
+        `;
+
+        // When clicking a card, open the Agefully article details page
+        articleCard.style.cursor = 'pointer';
+        articleCard.addEventListener('click', () => {
+          if (!slug) return;
+          const articleUrl = `https://agefully.ai/article.html?slug=${encodeURIComponent(slug)}`;
+          window.open(articleUrl, '_blank', 'noopener');
+        });
+        
+        articlesContainer.appendChild(articleCard);
+      });
+      
+      console.log(`Successfully loaded ${data.articles.length} articles`);
+    } else {
+      // Show message if no articles available
+      const articlesContainer = document.getElementById('articles-container');
+      if (articlesContainer) {
+        articlesContainer.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1 / -1; padding: 2rem;">No articles available at the moment.</p>';
+      }
+      console.log('No articles found in API response');
+    }
+  } catch (error) {
+    console.error('Error loading articles:', error);
+    // Show error message
+    const articlesContainer = document.getElementById('articles-container');
+    if (articlesContainer) {
+      articlesContainer.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1 / -1; padding: 2rem;">Unable to load articles at the moment. Please try again later.</p>';
+    }
+  }
+}
+
 // Burger Menu functionality
 function toggleBurgerMenu() {
   const burgerMenu = document.getElementById('burgerMenu');
@@ -401,6 +551,19 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Existing showcase initialization
   setTimeout(startShowcase, 2000);
+
+  // Load articles from API
+  testAPI().then(success => {
+    if (success) {
+      loadArticles();
+    } else {
+      console.log('API test failed, showing error message');
+      const articlesContainer = document.getElementById('articles-container');
+      if (articlesContainer) {
+        articlesContainer.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1 / -1; padding: 2rem;">API connection failed. Please check if the API at https://prometheus.tenafli.com is reachable.</p>';
+      }
+    }
+  });
 
   // --- GA4 Button Click Tracking ---
   // Track all <a> and <button> clicks
