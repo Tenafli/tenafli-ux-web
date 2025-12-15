@@ -24,10 +24,11 @@
         <img src="images/tenafli_icon.png" alt="Tenafli" style="width: 48px; height: 48px;">
       </div>
       <div class="nav-menu">
-        <a href="https://www.henrie.ai" target="_blank">HenrieAI</a>
-        <a href="http://studio.henrie.ai/" target="_blank">HenrieStudio</a>
+        <!-- <a href="https://www.henrie.ai" target="_blank">HenrieAI</a> -->
         <a href="https://agefully.ai/" target="_blank">AgeFully</a>
+        <a href="http://studio.henrie.ai/" target="_blank">HenrieStudio</a>
         <a href="https://visionairone.com/" target="_blank">VisionAirOne</a>
+        <a href="#articles">Articles</a>
       </div>
     </nav>
     <div class="burger-menu" id="burgerMenu">
@@ -72,6 +73,17 @@
           </div>
         </div>
         <div class="work-tiles">
+          <div class="work-tile agefully">
+            <div class="tile-content">
+              <div class="tile-icon">👴</div>
+              <h3 class="tile-title">AgeFully</h3>
+              <p class="tile-description">Creating joyful moments every day by helping seniors age with purpose and connect with joy.</p>
+              <a href="https://apps.apple.com/us/app/agefully-wellness-for-seniors/id6749032101" target="_blank" class="tile-link">Download on the App Store →</a>
+            </div>
+            <div class="tile-background"></div>
+          </div>
+
+          <!--
           <div class="work-tile henrie-ai">
             <div class="tile-content">
               <div class="tile-icon">💰</div>
@@ -81,6 +93,7 @@
             </div>
             <div class="tile-background"></div>
           </div>
+          -->
           
           <div class="work-tile henrie-studio">
             <div class="tile-content">
@@ -88,16 +101,6 @@
               <h3 class="tile-title">Henrie Studio</h3>
               <p class="tile-description">Pushing creativity forward with AI-powered storytelling and innovative filmmaking techniques.</p>
               <a href="https://www.youtube.com/@henriestudio" target="_blank" class="tile-link">Watch Films →</a>
-            </div>
-            <div class="tile-background"></div>
-          </div>
-          
-          <div class="work-tile agefully">
-            <div class="tile-content">
-              <div class="tile-icon">👴</div>
-              <h3 class="tile-title">AgeFully</h3>
-              <p class="tile-description">Creating joyful moments every day by helping seniors age with purpose and connect with joy.</p>
-              <a href="https://agefully.ai/" target="_blank" class="tile-link">Join The Waitlist →</a>
             </div>
             <div class="tile-background"></div>
           </div>
@@ -207,13 +210,33 @@
         </div>
       </div>
     </section>
+    
+        <!-- Articles Section -->
+    <section class="articles-section" id="articles">
+      <div class="articles-content">
+        <div class="articles-header">
+          <div class="articles-subtitle">OUR LATEST ARTICLES</div>
+          <h2 class="articles-title">INSIGHTS AND TRENDS <span class="tech-emoji">🧠</span></h2>
+          <div class="articles-bio">
+            Dive into our latest articles and research on AI, technology, and innovation.
+          </div>
+        </div>
+        <div class="articles-grid" id="articles-container">
+          <!-- Articles will be loaded dynamically from API -->
+          <div style="text-align: center; grid-column: 1 / -1; padding: 2rem; color: #666;">
+            <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #d32f2f; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+            <p style="margin-top: 1rem;">Loading articles...</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="footer" style="padding: 2.2rem 2vw 1.2rem 2vw; background: #f8f9fa; border-top: 1px solid #e5e5e5; max-width: 1400px; margin: 0 auto;">
     <div style="display: flex; flex-direction: column; width: 100%;">
       <!-- Products Section -->
       <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
         <div style="display: flex; gap: 2rem;">
-          <a href="https://www.henrie.ai" target="_blank" style="color: #232a3b; text-decoration: none; font-size: 1rem; font-weight: 500;">HenrieAI</a>
+          <!-- <a href="https://www.henrie.ai" target="_blank" style="color: #232a3b; text-decoration: none; font-size: 1rem; font-weight: 500;">HenrieAI</a> -->
           <a href="http://studio.henrie.ai/" target="_blank" style="color: #232a3b; text-decoration: none; font-size: 1rem; font-weight: 500;">HenrieStudio</a>
           <a href="https://agefully.ai/" target="_blank" style="color: #232a3b; text-decoration: none; font-size: 1rem; font-weight: 500;">AgeFully</a>
           <a href="https://visionairone.com/" target="_blank" style="color: #232a3b; text-decoration: none; font-size: 1rem; font-weight: 500;">VisionAirOne</a>

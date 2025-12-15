@@ -424,7 +424,7 @@ main {
 .agefully-btn {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: linear-gradient(90deg, #D4AF37 0%, #8B4513 100%);
+  background: #7E14C5;
   color: white;
   text-decoration: none;
   border-radius: 50px;
@@ -432,7 +432,7 @@ main {
   font-size: 1.1rem;
   letter-spacing: 0.02em;
   border: 2px solid white;
-  box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+  box-shadow: 0 4px 15px rgba(126, 20, 197, 0.4);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -440,8 +440,8 @@ main {
 
 .agefully-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
-  background: linear-gradient(90deg, #B8860B 0%, #654321 100%);
+  box-shadow: 0 8px 25px rgba(126, 20, 197, 0.6);
+  background: #6B0FB3;
 }
 
 .agefully-btn::before {
@@ -610,16 +610,19 @@ main {
 
 .work-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  /* Fixed-ish card width so the whole grid can truly center */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 360px));
   gap: 2rem;
   margin-top: 2rem;
+  justify-content: center;   /* center the grid tracks inside the section */
 }
 
-/* For screens greater than 13 inches (1440px), fit all tiles in one line */
+/* For very large screens, keep tiles centered and on one line when possible */
 @media (min-width: 1441px) {
   .work-tiles {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(320px, 360px));
     gap: 1.5rem;
+    justify-content: center;
   }
   
   .work-tile {
@@ -1429,5 +1432,296 @@ main {
   }
 }
 
+/* Articles Section */
+.articles-section {
+  padding: 6rem 2vw;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
 
+.articles-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(211, 47, 47, 0.2) 50%, transparent 100%);
+}
 
+.articles-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.articles-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.articles-subtitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d32f2f;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.articles-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #232a3b;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  position: relative;
+}
+
+.articles-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  border-radius: 2px;
+}
+
+.articles-bio {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Articles grid & cards – aligned with Agefully resources page */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.article-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  border-color: #d32f2f;
+}
+
+.article-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #f8f9fa;
+}
+
+.article-info {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag-item {
+  background: rgba(211, 47, 47, 0.08);
+  color: #d32f2f;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.article-title {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #232a3b;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.article-excerpt {
+  color: #495057;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card-link {
+  color: #d32f2f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease;
+}
+
+.article-card:hover .article-card-link {
+  gap: 10px;
+}
+
+.article-link {
+  color: #d32f2f;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.article-link:hover {
+  color: #b71c1c;
+}
+
+.article-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  transition: width 0.3s ease;
+}
+
+.article-link:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .articles-section {
+    padding: 4rem 2vw;
+  }
+  
+  .articles-title {
+    font-size: 2rem;
+  }
+  
+  .articles-bio {
+    font-size: 1rem;
+  }
+  
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .article-info {
+    padding: 1.25rem;
+  }
+  
+  .article-title {
+    font-size: 1.2rem;
+  }
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .article-info {
+    padding: 1.25rem;
+  }
+  
+  .article-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .articles-section {
+    padding: 3rem 2vw;
+  }
+  
+  .articles-title {
+    font-size: 1.8rem;
+  }
+  
+  .articles-bio {
+    font-size: 0.95rem;
+  }
+  
+  .article-image {
+    height: 180px;
+  }
+  
+  .article-info {
+    padding: 1rem;
+  }
+  
+  .article-title {
+    font-size: 1.1rem;
+  }
+  
+  .article-excerpt {
+    font-size: 0.95rem;
+  }
+  
+  .article-meta {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .meta-item {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+  }
+  
+  .meta-item span {
+    font-size: 0.6rem;
+  }
+  
+  .article-tags {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    margin-top: 8px;
+  }
+  
+  .tag-item {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    border-radius: 12px;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.agefully-gradient-text {
+  color: #7E14C5;
+}
